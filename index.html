@@ -1,0 +1,1158 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gerador de Assinatura Corporativa — Martins &amp; Freitas</title>
+  <style>
+    :root {
+      --bg: #f3f4f6;
+      --surface: #ffffff;
+      --surface-alt: #f8fafb;
+      --border: #dfe3e8;
+      --border-focus: #0b4a5d;
+      --text: #1c242b;
+      --text-muted: #5b6770;
+      --primary: #0b4a5d;
+      --primary-hover: #083948;
+      --accent: #9e8249;
+      --success: #1b6e44;
+      --radius: 10px;
+      --shadow: 0 8px 28px rgba(11, 28, 40, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, Helvetica, sans-serif;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app-header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 18px 24px;
+    }
+
+    .header-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 8px;
+      background: var(--primary);
+      color: #ffffff;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      letter-spacing: 0.5px;
+      flex-shrink: 0;
+    }
+
+    .brand-text h1 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--text);
+      letter-spacing: -0.01em;
+    }
+
+    .brand-text p {
+      margin: 2px 0 0;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .badge-compat {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--primary);
+      background: #eaf2f5;
+      border: 1px solid #d1e2e8;
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+
+    .main-container {
+      max-width: 1320px;
+      margin: 28px auto 48px;
+      padding: 0 24px;
+      display: grid;
+      grid-template-columns: minmax(340px, 470px) minmax(0, 1fr);
+      gap: 28px;
+      align-items: start;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .card-header {
+      padding: 18px 22px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--surface-alt);
+    }
+
+    .card-header h2 {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .card-header span {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .card-body {
+      padding: 22px;
+    }
+
+    .section-title {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin: 20px 0 12px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid #eceff2;
+    }
+
+    .section-title:first-child {
+      margin-top: 0;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field.full {
+      grid-column: 1 / -1;
+    }
+
+    .field label {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .field label .opt {
+      font-weight: 400;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .field input[type="text"],
+    .field input[type="email"] {
+      width: 100%;
+      padding: 9px 12px;
+      font-size: 13.5px;
+      color: var(--text);
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+      font-family: inherit;
+    }
+
+    .field input[type="text"]:focus,
+    .field input[type="email"]:focus {
+      border-color: var(--border-focus);
+      box-shadow: 0 0 0 3px rgba(11, 74, 93, 0.12);
+    }
+
+    .color-input-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 10px 5px 6px;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      background: #ffffff;
+    }
+
+    .color-input-wrap:focus-within {
+      border-color: var(--border-focus);
+      box-shadow: 0 0 0 3px rgba(11, 74, 93, 0.12);
+    }
+
+    .color-input-wrap input[type="color"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 30px;
+      height: 28px;
+      border: none;
+      background: transparent;
+      padding: 0;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .color-input-wrap input[type="color"]::-webkit-color-swatch-wrapper {
+      padding: 0;
+    }
+
+    .color-input-wrap input[type="color"]::-webkit-color-swatch {
+      border: 1px solid rgba(0, 0, 0, 0.14);
+      border-radius: 5px;
+    }
+
+    .color-input-wrap input[type="text"] {
+      border: none;
+      padding: 2px 4px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 13px;
+      text-transform: uppercase;
+      box-shadow: none !important;
+    }
+
+    .form-footer {
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid #eceff2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .save-status {
+      font-size: 12px;
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .save-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #2f855a;
+      display: inline-block;
+    }
+
+    .preview-column {
+      position: sticky;
+      top: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .email-mockup {
+      border: 1px solid #e4e7eb;
+      border-radius: 8px;
+      background: #ffffff;
+      overflow: hidden;
+    }
+
+    .email-chrome {
+      background: #f8f9fa;
+      border-bottom: 1px solid #e4e7eb;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .email-dots {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .email-dots i {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      display: inline-block;
+      background: #d2d6dc;
+    }
+
+    .email-body-sample {
+      padding: 24px 28px 16px;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 13.5px;
+      color: #5b6770;
+      border-bottom: 1px dashed #eceff2;
+    }
+
+    .email-body-sample p {
+      margin: 0 0 6px;
+    }
+
+    .signature-stage {
+      padding: 28px;
+      background: #ffffff;
+      overflow-x: auto;
+    }
+
+    .actions-row {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr 1fr;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      padding: 11px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.08s ease;
+      text-align: center;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      background: #ffffff;
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: #f5f7f9;
+      border-color: #c5ccd4;
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--text-muted);
+      border-color: var(--border);
+      padding: 7px 12px;
+      font-size: 12px;
+    }
+
+    .btn-ghost:hover {
+      background: #f5f7f9;
+      color: var(--text);
+    }
+
+    .toast {
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 7px;
+      font-size: 13px;
+      font-weight: 500;
+      display: none;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .toast.visible {
+      display: flex;
+    }
+
+    .toast.success {
+      background: #e9f7ef;
+      color: var(--success);
+      border: 1px solid #bfe6cf;
+    }
+
+    .toast.error {
+      background: #fdecec;
+      color: #a61b1b;
+      border: 1px solid #f5c2c2;
+    }
+
+    .instructions-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+    }
+
+    .instructions-card h3 {
+      margin: 0 0 12px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .steps-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .steps-list li {
+      background: #ffffff;
+      border: 1px solid #e6e9ed;
+      border-radius: 8px;
+      padding: 12px 13px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 700;
+      margin-right: 6px;
+    }
+
+    .steps-list strong {
+      color: var(--text);
+      display: block;
+      margin-bottom: 4px;
+      font-size: 12.5px;
+    }
+
+    @media (max-width: 1020px) {
+      .main-container {
+        grid-template-columns: 1fr;
+      }
+
+      .preview-column {
+        position: static;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .app-header {
+        padding: 14px 16px;
+      }
+
+      .main-container {
+        padding: 0 14px;
+        margin-top: 18px;
+      }
+
+      .form-grid,
+      .actions-row,
+      .steps-list {
+        grid-template-columns: 1fr;
+      }
+
+      .signature-stage {
+        padding: 18px 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-mark" id="headerBrandMark">M&amp;F</div>
+        <div class="brand-text">
+          <h1>Gerador de Assinatura de E-mail Corporativa</h1>
+          <p>Edite os dados ao lado, visualize em tempo real e cole diretamente no seu cliente de e-mail.</p>
+        </div>
+      </div>
+      <div class="badge-compat" title="Estrutura baseada estritamente em tabelas HTML e CSS inline">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="20 6 9 17 4 12"></polyline>
+        </svg>
+        Compatível com Outlook, Exchange e Gmail
+      </div>
+    </div>
+  </header>
+
+  <main class="main-container">
+    <!-- Coluna Esquerda: Formulário de Edição -->
+    <section class="card" aria-label="Formulário de edição da assinatura">
+      <div class="card-header">
+        <h2>Dados da Assinatura</h2>
+        <span>Atualização instantânea</span>
+      </div>
+      <div class="card-body">
+        <form id="signatureForm" autocomplete="off">
+          <div class="section-title">Dados Profissionais</div>
+          <div class="form-grid">
+            <div class="field full">
+              <label for="nome">Nome Completo</label>
+              <input type="text" id="nome" name="nome" placeholder="Ex.: Ana Carolina Martins">
+            </div>
+
+            <div class="field">
+              <label for="cargo">Cargo</label>
+              <input type="text" id="cargo" name="cargo" placeholder="Ex.: ADVOGADA · SÓCIA">
+            </div>
+
+            <div class="field">
+              <label for="oab">Registro / OAB <span class="opt">(opcional)</span></label>
+              <input type="text" id="oab" name="oab" placeholder="Ex.: OAB/RJ 000.000">
+            </div>
+          </div>
+
+          <div class="section-title">Canais de Contato</div>
+          <div class="form-grid">
+            <div class="field">
+              <label for="telefone">Telefone / WhatsApp</label>
+              <input type="text" id="telefone" name="telefone" placeholder="(21) 98111-8799">
+            </div>
+
+            <div class="field">
+              <label for="instagram">Instagram</label>
+              <input type="text" id="instagram" name="instagram" placeholder="@usuario">
+            </div>
+
+            <div class="field full">
+              <label for="email">E-mail</label>
+              <input type="email" id="email" name="email" placeholder="nome@escritorio.com.br">
+            </div>
+
+            <div class="field full">
+              <label for="endereco">Endereço Físico <span class="opt">(opcional)</span></label>
+              <input type="text" id="endereco" name="endereco" placeholder="Deixe vazio para ocultar na assinatura">
+            </div>
+          </div>
+
+          <div class="section-title">Identidade do Escritório</div>
+          <div class="form-grid">
+            <div class="field">
+              <label for="monograma">Monograma</label>
+              <input type="text" id="monograma" name="monograma" placeholder="Ex.: M&amp;F">
+            </div>
+
+            <div class="field">
+              <label for="subtitulo">Subtítulo</label>
+              <input type="text" id="subtitulo" name="subtitulo" placeholder="Ex.: ADVOGADOS">
+            </div>
+
+            <div class="field full">
+              <label for="escritorio">Nome do Escritório</label>
+              <input type="text" id="escritorio" name="escritorio" placeholder="Ex.: MARTINS &amp; FREITAS">
+            </div>
+
+            <div class="field">
+              <label for="corPrincipal">Cor Principal</label>
+              <div class="color-input-wrap">
+                <input type="color" id="corPrincipal" name="corPrincipal" value="#0b4a5d" aria-label="Seletor de Cor Principal">
+                <input type="text" id="corPrincipalHex" maxlength="7" value="#0B4A5D" aria-label="Código hexadecimal da Cor Principal">
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="corDestaque">Cor de Destaque / Divisória</label>
+              <div class="color-input-wrap">
+                <input type="color" id="corDestaque" name="corDestaque" value="#9e8249" aria-label="Seletor de Cor de Destaque">
+                <input type="text" id="corDestaqueHex" maxlength="7" value="#9E8249" aria-label="Código hexadecimal da Cor de Destaque">
+              </div>
+            </div>
+          </div>
+
+          <div class="form-footer">
+            <div class="save-status">
+              <span class="save-dot" aria-hidden="true"></span>
+              Salvo automaticamente no navegador
+            </div>
+            <button type="button" class="btn btn-ghost" id="btnReset">Restaurar Padrão</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- Coluna Direita: Pré-visualização em Tempo Real + Ações -->
+    <section class="preview-column" aria-label="Pré-visualização e exportação">
+      <div class="card">
+        <div class="card-header">
+          <h2>Pré-visualização em Tempo Real</h2>
+          <span>Fidelidade Outlook / Exchange / Gmail</span>
+        </div>
+        <div class="card-body">
+          <div class="email-mockup">
+            <div class="email-chrome">
+              <div class="email-dots" aria-hidden="true">
+                <i></i><i></i><i></i>
+              </div>
+              <span>Nova Mensagem · Simulação de E-mail</span>
+            </div>
+            <div class="email-body-sample">
+              <p>Prezados,</p>
+              <p>Segue em anexo o documento solicitado para análise.</p>
+            </div>
+            <div class="signature-stage" id="previewContainer"></div>
+          </div>
+
+          <div class="actions-row">
+            <button type="button" class="btn btn-primary" id="btnCopyRich">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+              Copiar Assinatura (Colar no E-mail)
+            </button>
+            <button type="button" class="btn btn-secondary" id="btnDownloadHtml">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              Baixar Arquivo .HTML
+            </button>
+            <button type="button" class="btn btn-secondary" id="btnCopyCode">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="16 18 22 12 16 6"></polyline>
+                <polyline points="8 6 2 12 8 18"></polyline>
+              </svg>
+              Copiar Código HTML
+            </button>
+          </div>
+
+          <div class="toast" id="toast" role="status" aria-live="polite"></div>
+        </div>
+      </div>
+
+      <aside class="instructions-card" aria-label="Instruções para configurar no e-mail">
+        <h3>Como instalar sua assinatura no Outlook, Exchange ou Gmail</h3>
+        <ol class="steps-list">
+          <li>
+            <strong><span class="step-num">1</span>Copiar</strong>
+            Clique em <em>Copiar Assinatura (Colar no E-mail)</em> acima para copiar o bloco formatado com links e fontes.
+          </li>
+          <li>
+            <strong><span class="step-num">2</span>Abrir configurações</strong>
+            No <strong>Outlook / Exchange</strong>, vá em <em>Configurações &rarr; Contas &rarr; Assinaturas</em>. No <strong>Gmail</strong>, abra <em>Configurações &rarr; Ver todas as configurações &rarr; Assinatura</em>.
+          </li>
+          <li>
+            <strong><span class="step-num">3</span>Colar e salvar</strong>
+            Clique na área de texto da assinatura, pressione <strong>Ctrl + V</strong> (ou Cmd + V no Mac) e salve as alterações como padrão.
+          </li>
+        </ol>
+      </aside>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'mf_assinatura_corporativa_v1';
+
+      const DEFAULTS = {
+        nome: 'Ana Carolina Martins',
+        cargo: 'ADVOGADA · SÓCIA',
+        oab: 'OAB/RJ 000.000',
+        telefone: '(21) 98111-8799',
+        email: 'anacarol@martinsefreitasadvogados.com.br',
+        instagram: '@anacaroldasmartins',
+        endereco: '',
+        monograma: 'M&F',
+        escritorio: 'MARTINS & FREITAS',
+        subtitulo: 'ADVOGADOS',
+        corPrincipal: '#0b4a5d',
+        corDestaque: '#9e8249'
+      };
+
+      const form = document.getElementById('signatureForm');
+      const previewContainer = document.getElementById('previewContainer');
+      const headerBrandMark = document.getElementById('headerBrandMark');
+      const toastEl = document.getElementById('toast');
+
+      const corPrincipalInput = document.getElementById('corPrincipal');
+      const corPrincipalHex = document.getElementById('corPrincipalHex');
+      const corDestaqueInput = document.getElementById('corDestaque');
+      const corDestaqueHex = document.getElementById('corDestaqueHex');
+
+      const fieldIds = Object.keys(DEFAULTS);
+      let toastTimer = null;
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function normalizeHex(value, fallback) {
+        const clean = String(value || '').trim();
+        if (/^#[0-9a-fA-F]{6}$/.test(clean)) {
+          return clean.toLowerCase();
+        }
+        return fallback;
+      }
+
+      function buildTelHref(rawPhone) {
+        const trimmed = rawPhone.trim();
+        const digits = trimmed.replace(/\D/g, '');
+        if (!digits) return '';
+        if (trimmed.startsWith('+')) {
+          return 'tel:+' + digits;
+        }
+        if (digits.startsWith('55') && digits.length >= 12) {
+          return 'tel:+' + digits;
+        }
+        return 'tel:+55' + digits;
+      }
+
+      function parseInstagram(rawInsta) {
+        const clean = rawInsta.trim()
+          .replace(/^https?:\/\/(www\.)?instagram\.com\//i, '')
+          .replace(/^@+/, '')
+          .replace(/\/.*$/, '')
+          .trim();
+        if (!clean) return null;
+        return {
+          display: '@' + clean,
+          href: 'https://instagram.com/' + encodeURIComponent(clean)
+        };
+      }
+
+      function getFormData() {
+        const data = {};
+        fieldIds.forEach(function (id) {
+          const el = document.getElementById(id);
+          data[id] = el ? el.value : DEFAULTS[id];
+        });
+        data.corPrincipal = normalizeHex(data.corPrincipal, DEFAULTS.corPrincipal);
+        data.corDestaque = normalizeHex(data.corDestaque, DEFAULTS.corDestaque);
+        return data;
+      }
+
+      function setFormData(data) {
+        fieldIds.forEach(function (id) {
+          const el = document.getElementById(id);
+          if (el && typeof data[id] === 'string') {
+            el.value = data[id];
+          }
+        });
+        corPrincipalHex.value = normalizeHex(data.corPrincipal, DEFAULTS.corPrincipal).toUpperCase();
+        corDestaqueHex.value = normalizeHex(data.corDestaque, DEFAULTS.corDestaque).toUpperCase();
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return Object.assign({}, DEFAULTS);
+          const parsed = JSON.parse(raw);
+          return Object.assign({}, DEFAULTS, parsed);
+        } catch (e) {
+          return Object.assign({}, DEFAULTS);
+        }
+      }
+
+      function saveState(data) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+        } catch (e) {
+          // Ignora indisponibilidade de storage
+        }
+      }
+
+      function buildSignatureHtml(data) {
+        const corPrincipal = normalizeHex(data.corPrincipal, DEFAULTS.corPrincipal);
+        const corDestaque = normalizeHex(data.corDestaque, DEFAULTS.corDestaque);
+
+        const monograma = data.monograma.trim();
+        const escritorio = data.escritorio.trim().toUpperCase();
+        const subtitulo = data.subtitulo.trim().toUpperCase();
+
+        const nome = data.nome.trim();
+        const cargo = data.cargo.trim().toUpperCase();
+        const oab = data.oab.trim().toUpperCase();
+        const telefone = data.telefone.trim();
+        const email = data.email.trim();
+        const insta = parseInstagram(data.instagram);
+        const endereco = data.endereco.trim();
+
+        const leftRows = [];
+        if (monograma) {
+          leftRows.push(
+            '<tr><td align="center" style="font-family: Georgia, \'Times New Roman\', serif; font-size: 46px; line-height: 48px; font-weight: normal; color: ' + corPrincipal + '; padding: 0 0 6px 0; mso-line-height-rule: exactly; white-space: nowrap;">' +
+            escapeHtml(monograma) +
+            '</td></tr>'
+          );
+        }
+        if (escritorio) {
+          leftRows.push(
+            '<tr><td align="center" style="font-family: Georgia, \'Times New Roman\', serif; font-size: 20px; line-height: 24px; font-weight: normal; letter-spacing: 1px; text-transform: uppercase; color: ' + corPrincipal + '; padding: 0; mso-line-height-rule: exactly; white-space: nowrap;">' +
+            escapeHtml(escritorio) +
+            '</td></tr>'
+          );
+        }
+        if (subtitulo) {
+          leftRows.push(
+            '<tr><td align="center" style="font-family: Arial, Helvetica, sans-serif; font-size: 11px; line-height: 16px; font-weight: normal; letter-spacing: 5px; text-transform: uppercase; color: ' + corDestaque + '; padding: 4px 0 0 5px; mso-line-height-rule: exactly; white-space: nowrap;">' +
+            escapeHtml(subtitulo) +
+            '</td></tr>'
+          );
+        }
+
+        const hasLeft = leftRows.length > 0;
+
+        const rightRows = [];
+        if (nome) {
+          rightRows.push(
+            '<tr><td style="font-family: Georgia, \'Times New Roman\', serif; font-size: 23px; line-height: 27px; font-weight: normal; color: ' + corPrincipal + '; padding: 0 0 4px 0; mso-line-height-rule: exactly;">' +
+            escapeHtml(nome) +
+            '</td></tr>'
+          );
+        }
+
+        const cargoOabParts = [];
+        if (cargo) cargoOabParts.push(escapeHtml(cargo));
+        if (oab) cargoOabParts.push(escapeHtml(oab));
+        if (cargoOabParts.length > 0) {
+          rightRows.push(
+            '<tr><td style="font-family: Arial, Helvetica, sans-serif; font-size: 11px; line-height: 16px; font-weight: bold; letter-spacing: 2.5px; text-transform: uppercase; color: ' + corDestaque + '; padding: 0 0 12px 0; mso-line-height-rule: exactly;">' +
+            cargoOabParts.join(' &nbsp;|&nbsp; ') +
+            '</td></tr>'
+          );
+        }
+
+        const contactRows = [];
+        if (telefone) {
+          const telHref = buildTelHref(telefone);
+          contactRows.push(
+            '<tr><td style="font-family: Arial, Helvetica, sans-serif; font-size: 14px; line-height: 21px; color: #2c3539; padding: 0 0 2px 0; mso-line-height-rule: exactly;">' +
+            '<a href="' + escapeHtml(telHref) + '" style="color: #2c3539; text-decoration: none;"><span style="color: #2c3539; text-decoration: none;">' + escapeHtml(telefone) + '</span></a>' +
+            '</td></tr>'
+          );
+        }
+        if (email) {
+          contactRows.push(
+            '<tr><td style="font-family: Arial, Helvetica, sans-serif; font-size: 14px; line-height: 21px; color: #2c3539; padding: 0 0 2px 0; mso-line-height-rule: exactly;">' +
+            '<a href="mailto:' + escapeHtml(email) + '" style="color: #2c3539; text-decoration: none;"><span style="color: #2c3539; text-decoration: none;">' + escapeHtml(email) + '</span></a>' +
+            '</td></tr>'
+          );
+        }
+        if (insta) {
+          contactRows.push(
+            '<tr><td style="font-family: Arial, Helvetica, sans-serif; font-size: 14px; line-height: 21px; color: #2c3539; padding: 0 0 2px 0; mso-line-height-rule: exactly;">' +
+            '<a href="' + escapeHtml(insta.href) + '" target="_blank" rel="noopener noreferrer" style="color: #2c3539; text-decoration: none;"><span style="color: #2c3539; text-decoration: none;">' + escapeHtml(insta.display) + '</span></a>' +
+            '</td></tr>'
+          );
+        }
+        if (endereco) {
+          contactRows.push(
+            '<tr><td style="font-family: Arial, Helvetica, sans-serif; font-size: 14px; line-height: 21px; color: #2c3539; padding: 2px 0 0 0; mso-line-height-rule: exactly;">' +
+            escapeHtml(endereco) +
+            '</td></tr>'
+          );
+        }
+
+        if (contactRows.length > 0) {
+          rightRows.push(
+            '<tr><td style="padding: 0;"><table cellpadding="0" cellspacing="0" border="0" style="border-collapse: collapse;">' +
+            contactRows.join('') +
+            '</table></td></tr>'
+          );
+        }
+
+        const hasRight = rightRows.length > 0;
+
+        let columnsHtml = '';
+        if (hasLeft) {
+          columnsHtml +=
+            '<td valign="middle" align="center" style="vertical-align: middle; text-align: center; padding: 4px ' + (hasRight ? '28px' : '0') + ' 4px 0;">' +
+            '<table cellpadding="0" cellspacing="0" border="0" style="border-collapse: collapse; margin: 0 auto;">' +
+            leftRows.join('') +
+            '</table>' +
+            '</td>';
+        }
+
+        if (hasLeft && hasRight) {
+          columnsHtml +=
+            '<td width="1" style="width: 1px; background-color: ' + corDestaque + '; padding: 0; font-size: 1px; line-height: 1px;">&nbsp;</td>';
+        }
+
+        if (hasRight) {
+          columnsHtml +=
+            '<td valign="middle" style="vertical-align: middle; padding: 4px 0 4px ' + (hasLeft ? '28px' : '0') + ';">' +
+            '<table cellpadding="0" cellspacing="0" border="0" style="border-collapse: collapse;">' +
+            rightRows.join('') +
+            '</table>' +
+            '</td>';
+        }
+
+        return '<table cellpadding="0" cellspacing="0" border="0" style="border-collapse: collapse; mso-table-lspace: 0pt; mso-table-rspace: 0pt; background-color: transparent;"><tr>' +
+          columnsHtml +
+          '</tr></table>';
+      }
+
+      function updateAppTheme(data) {
+        const corPrincipal = normalizeHex(data.corPrincipal, DEFAULTS.corPrincipal);
+        const corDestaque = normalizeHex(data.corDestaque, DEFAULTS.corDestaque);
+        headerBrandMark.textContent = data.monograma.trim() || 'M&F';
+        headerBrandMark.style.backgroundColor = corPrincipal;
+        document.documentElement.style.setProperty('--primary', corPrincipal);
+        document.documentElement.style.setProperty('--accent', corDestaque);
+      }
+
+      function render() {
+        const data = getFormData();
+        saveState(data);
+        updateAppTheme(data);
+        previewContainer.innerHTML = buildSignatureHtml(data);
+      }
+
+      function showToast(message, isError) {
+        if (toastTimer) clearTimeout(toastTimer);
+        toastEl.textContent = message;
+        toastEl.className = 'toast visible ' + (isError ? 'error' : 'success');
+        toastTimer = setTimeout(function () {
+          toastEl.className = 'toast';
+        }, 4200);
+      }
+
+      async function copyRichSignature() {
+        const html = buildSignatureHtml(getFormData());
+        const plainText = previewContainer.innerText.trim();
+        let copied = false;
+
+        // Método principal: seleção do nó renderizado + document.execCommand('copy')
+        const sandbox = document.createElement('div');
+        sandbox.setAttribute('contenteditable', 'true');
+        sandbox.style.position = 'fixed';
+        sandbox.style.left = '-9999px';
+        sandbox.style.top = '0';
+        sandbox.style.backgroundColor = '#ffffff';
+        sandbox.innerHTML = html;
+        document.body.appendChild(sandbox);
+
+        try {
+          const range = document.createRange();
+          range.selectNodeContents(sandbox);
+          const selection = window.getSelection();
+          selection.removeAllRanges();
+          selection.addRange(range);
+          copied = document.execCommand('copy');
+          selection.removeAllRanges();
+        } catch (err) {
+          copied = false;
+        } finally {
+          document.body.removeChild(sandbox);
+        }
+
+        // Fallback: ClipboardItem com text/html e text/plain
+        if (!copied && navigator.clipboard && window.ClipboardItem) {
+          try {
+            await navigator.clipboard.write([
+              new ClipboardItem({
+                'text/html': new Blob([html], { type: 'text/html' }),
+                'text/plain': new Blob([plainText], { type: 'text/plain' })
+              })
+            ]);
+            copied = true;
+          } catch (err) {
+            copied = false;
+          }
+        }
+
+        if (copied) {
+          showToast('Assinatura copiada! Cole diretamente no Outlook, Exchange ou Gmail usando Ctrl+V.', false);
+        } else {
+          showToast('Não foi possível copiar automaticamente neste navegador. Tente baixar o arquivo .HTML.', true);
+        }
+      }
+
+      function slugifyFilename(name) {
+        const base = String(name || '')
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '')
+          .toLowerCase()
+          .replace(/[^a-z0-9]+/g, '-')
+          .replace(/^-+|-+$/g, '');
+        return base ? 'assinatura-' + base + '.html' : 'assinatura-corporativa.html';
+      }
+
+      function downloadHtmlFile() {
+        const data = getFormData();
+        const tableHtml = buildSignatureHtml(data);
+        const title = data.nome.trim() ? 'Assinatura - ' + data.nome.trim() : 'Assinatura Corporativa';
+        const fullDocument =
+          '<!DOCTYPE html>\n' +
+          '<html lang="pt-BR">\n' +
+          '<head>\n' +
+          '  <meta charset="UTF-8">\n' +
+          '  <title>' + escapeHtml(title) + '</title>\n' +
+          '</head>\n' +
+          '<body style="margin: 0; padding: 16px; background-color: #ffffff;">\n' +
+          '  ' + tableHtml + '\n' +
+          '</body>\n' +
+          '</html>\n';
+
+        const blob = new Blob([fullDocument], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = slugifyFilename(data.nome);
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        setTimeout(function () {
+          URL.revokeObjectURL(url);
+        }, 1000);
+
+        showToast('Arquivo "' + link.download + '" baixado com sucesso.', false);
+      }
+
+      async function copyHtmlCode() {
+        const html = buildSignatureHtml(getFormData());
+        let copied = false;
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          try {
+            await navigator.clipboard.writeText(html);
+            copied = true;
+          } catch (err) {
+            copied = false;
+          }
+        }
+
+        if (!copied) {
+          const ta = document.createElement('textarea');
+          ta.value = html;
+          ta.style.position = 'fixed';
+          ta.style.left = '-9999px';
+          document.body.appendChild(ta);
+          ta.select();
+          try {
+            copied = document.execCommand('copy');
+          } catch (err) {
+            copied = false;
+          }
+          document.body.removeChild(ta);
+        }
+
+        if (copied) {
+          showToast('Código-fonte HTML copiado para a área de transferência.', false);
+        } else {
+          showToast('Não foi possível copiar o código HTML.', true);
+        }
+      }
+
+      // Sincronização dos seletores de cor com seus campos hexadecimais
+      corPrincipalInput.addEventListener('input', function () {
+        corPrincipalHex.value = corPrincipalInput.value.toUpperCase();
+        render();
+      });
+
+      corPrincipalHex.addEventListener('input', function () {
+        const val = corPrincipalHex.value.trim();
+        if (/^#[0-9a-fA-F]{6}$/.test(val)) {
+          corPrincipalInput.value = val.toLowerCase();
+          render();
+        }
+      });
+
+      corDestaqueInput.addEventListener('input', function () {
+        corDestaqueHex.value = corDestaqueInput.value.toUpperCase();
+        render();
+      });
+
+      corDestaqueHex.addEventListener('input', function () {
+        const val = corDestaqueHex.value.trim();
+        if (/^#[0-9a-fA-F]{6}$/.test(val)) {
+          corDestaqueInput.value = val.toLowerCase();
+          render();
+        }
+      });
+
+      form.addEventListener('input', function (e) {
+        if (e.target === corPrincipalInput || e.target === corPrincipalHex ||
+            e.target === corDestaqueInput || e.target === corDestaqueHex) {
+          return;
+        }
+        render();
+      });
+
+      document.getElementById('btnReset').addEventListener('click', function () {
+        try {
+          localStorage.removeItem(STORAGE_KEY);
+        } catch (e) {}
+        setFormData(DEFAULTS);
+        render();
+        showToast('Valores padrão restaurados.', false);
+      });
+
+      document.getElementById('btnCopyRich').addEventListener('click', copyRichSignature);
+      document.getElementById('btnDownloadHtml').addEventListener('click', downloadHtmlFile);
+      document.getElementById('btnCopyCode').addEventListener('click', copyHtmlCode);
+
+      // Inicialização
+      setFormData(loadState());
+      render();
+    })();
+  </script>
+</body>
+</html>
+
